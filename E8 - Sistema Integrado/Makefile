@@ -4,6 +4,13 @@ CFLAGS = -Wall -Wextra -std=c11 -O0
 
 OBJS = main.o menu.o experimento.o acervo_lista.o historico.o triagem.o ordenacao.o busca.o
 
+ENTREGA = E8.zip
+FONTES = main.c menu.h menu.c experimento.h experimento.c acervo.h acervo_interno.h \
+         acervo_lista.c historico.h historico.c triagem.h triagem.c ordenacao.h ordenacao.c \
+         busca.h busca.c Makefile acervo.txt graficos.py README.md \
+         ordenacao.csv busca.csv equilibrio.csv figuras/*.png relatorio.pdf \
+         relatorio/gera_relatorio.py relatorio/estilo_relatorio.css relatorio/arquitetura.svg
+
 acervo: $(OBJS)
 	$(CC) $(CFLAGS) -o acervo $(OBJS)
 
@@ -16,7 +23,7 @@ triagem.o: triagem.c triagem.h acervo.h
 ordenacao.o: ordenacao.c ordenacao.h acervo.h acervo_interno.h
 busca.o: busca.c busca.h acervo.h acervo_interno.h
 
-.PHONY: experimento graficos relatorio clean
+.PHONY: experimento graficos relatorio zip clean
 
 # Opcao 10 sem o menu: grava ordenacao.csv, busca.csv e equilibrio.csv.
 experimento: acervo
@@ -29,6 +36,10 @@ graficos: ordenacao.csv busca.csv
 # relatorio.pdf a partir dos CSV e das figuras (precisa do Chrome).
 relatorio: graficos
 	python3 relatorio/gera_relatorio.py
+
+zip:
+	rm -f $(ENTREGA)
+	zip $(ENTREGA) $(FONTES)
 
 clean:
 	rm -f acervo *.o
