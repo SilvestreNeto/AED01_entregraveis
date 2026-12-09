@@ -1,0 +1,8 @@
+# ambiente Python e arquivos gerados na compilacao
+.venv/
+__pycache__/
+*.o
+acervo
+*.zip
+relatorio/relatorio.html
+Frontend/

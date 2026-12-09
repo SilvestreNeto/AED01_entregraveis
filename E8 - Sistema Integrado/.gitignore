@@ -1,0 +1,7 @@
+# gerados pela compilacao
+acervo
+*.o
+# pacote de entrega (make zip)
+E8.zip
+# HTML intermediario do relatorio (o PDF fica versionado)
+relatorio/relatorio.html

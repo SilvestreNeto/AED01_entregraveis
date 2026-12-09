@@ -1,0 +1,11 @@
+metodo;n;acessos_presentes;acessos_ausentes
+sequencial;1000;488.03;1000.00
+binaria;1000;8.90;9.98
+sequencial;2000;956.79;2000.00
+binaria;2000;9.85;10.98
+sequencial;3000;1415.32;3000.00
+binaria;3000;10.47;11.64
+sequencial;4000;1848.11;4000.00
+binaria;4000;10.75;11.98
+sequencial;5000;2269.48;5000.00
+binaria;5000;11.07;12.36

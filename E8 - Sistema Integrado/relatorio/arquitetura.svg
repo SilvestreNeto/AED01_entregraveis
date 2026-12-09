@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 338" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .caixa { fill: #f7f9fc; stroke: #8a96a8; stroke-width: 1; }
+    .reg { fill: #ffffff; stroke: #5b6b82; stroke-width: 1; }
+    .idx { fill: #e8f0fb; stroke: #4d7cc7; stroke-width: 1; }
+    .aux { fill: #e6f7f2; stroke: #2f9f80; stroke-width: 1; }
+    .tit { font-weight: bold; font-size: 11px; fill: #1a1a1a; }
+    .peq { font-size: 9.5px; fill: #444; }
+    .lig { stroke: #555; stroke-width: 1.1; fill: none; }
+    .tra { stroke: #4d7cc7; stroke-width: 1; fill: none; stroke-dasharray: 3 2; }
+  </style>
+
+  <!-- menu -->
+  <rect class="caixa" x="190" y="6" width="320" height="40" rx="6"/>
+  <text class="tit" x="350" y="22" text-anchor="middle">menu.c · struct Sistema</text>
+  <text class="peq" x="350" y="37" text-anchor="middle">acervo · historico · triagem · ordenado_por_nome</text>
+  <path class="lig" d="M300,46 L300,66" marker-end="url(#seta)"/>
+  <path class="lig" d="M480,46 L560,66" marker-end="url(#seta)"/>
+
+  <!-- arquivo -->
+  <rect class="caixa" x="6" y="150" width="78" height="34" rx="4"/>
+  <text class="tit" x="45" y="171" text-anchor="middle">acervo.txt</text>
+  <path class="lig" d="M84,167 L132,172" marker-end="url(#seta)"/>
+  <text class="peq" x="98" y="182" text-anchor="middle">carrega</text>
+
+  <!-- acervo -->
+  <rect class="caixa" x="112" y="68" width="350" height="146" rx="6"/>
+  <text class="tit" x="122" y="84">Acervo (acervo_lista.c): lista duplamente encadeada</text>
+  <text class="peq" x="122" y="104">indice: No *[n] (acervo_indexa), usado pela busca binária (busca.c)</text>
+  <g>
+    <rect class="idx" x="134" y="111" width="34" height="16"/><text class="peq" x="151" y="123" text-anchor="middle">0</text>
+    <rect class="idx" x="168" y="111" width="34" height="16"/><text class="peq" x="185" y="123" text-anchor="middle">1</text>
+    <rect class="idx" x="202" y="111" width="34" height="16"/><text class="peq" x="219" y="123" text-anchor="middle">2</text>
+    <rect class="idx" x="236" y="111" width="34" height="16"/><text class="peq" x="253" y="123" text-anchor="middle">…</text>
+    <rect class="idx" x="270" y="111" width="34" height="16"/><text class="peq" x="287" y="123" text-anchor="middle">n−1</text>
+  </g>
+  <path class="tra" d="M151,127 L160,158" marker-end="url(#seta)"/>
+  <path class="tra" d="M185,127 L237,158" marker-end="url(#seta)"/>
+  <path class="tra" d="M219,127 L314,158" marker-end="url(#seta)"/>
+  <path class="tra" d="M287,127 L405,158" marker-end="url(#seta)"/>
+  <text class="peq" x="160" y="153" text-anchor="middle">inicio</text>
+  <text class="peq" x="405" y="153" text-anchor="middle">fim</text>
+  <g>
+    <rect class="reg" x="134" y="160" width="56" height="30" rx="3"/><text class="peq" x="162" y="172" text-anchor="middle">Registro</text><text class="peq" x="162" y="184" text-anchor="middle">ant | prox</text>
+    <rect class="reg" x="211" y="160" width="56" height="30" rx="3"/><text class="peq" x="239" y="172" text-anchor="middle">Registro</text><text class="peq" x="239" y="184" text-anchor="middle">ant | prox</text>
+    <rect class="reg" x="288" y="160" width="56" height="30" rx="3"/><text class="peq" x="316" y="172" text-anchor="middle">Registro</text><text class="peq" x="316" y="184" text-anchor="middle">ant | prox</text>
+    <rect class="reg" x="378" y="160" width="56" height="30" rx="3"/><text class="peq" x="406" y="172" text-anchor="middle">Registro</text><text class="peq" x="406" y="184" text-anchor="middle">ant | prox</text>
+    <path class="lig" d="M190,171 L209,171" marker-end="url(#seta)" marker-start="url(#seta)"/>
+    <path class="lig" d="M267,171 L286,171" marker-end="url(#seta)" marker-start="url(#seta)"/>
+    <text class="peq" x="361" y="178" text-anchor="middle">…</text>
+  </g>
+  <text class="peq" x="122" y="207">as ordenações trocam os registros dentro dos nós (os ponteiros não mudam)</text>
+
+  <!-- ordenacao -->
+  <rect class="caixa" x="112" y="232" width="168" height="44" rx="6"/>
+  <text class="tit" x="196" y="249" text-anchor="middle">ordenacao.c</text>
+  <text class="peq" x="196" y="264" text-anchor="middle">seleção, bolha, inserção, merge, quick</text>
+  <path class="lig" d="M196,232 L196,216" marker-end="url(#seta)"/>
+  <rect class="aux" x="294" y="232" width="168" height="44" rx="6"/>
+  <text class="tit" x="378" y="249" text-anchor="middle">vetor auxiliar do merge</text>
+  <text class="peq" x="378" y="264" text-anchor="middle">Registro aux[n] · 132 B × n</text>
+  <path class="lig" d="M280,254 L292,254" marker-end="url(#seta)"/>
+
+  <!-- pilha -->
+  <rect class="caixa" x="482" y="68" width="212" height="104" rx="6"/>
+  <text class="tit" x="492" y="84">Pilha de histórico (historico.c)</text>
+  <rect class="reg" x="512" y="92" width="150" height="20" rx="3"/><text class="peq" x="587" y="106" text-anchor="middle">topo: Operacao (tipo, registro)</text>
+  <rect class="reg" x="512" y="116" width="150" height="20" rx="3"/><text class="peq" x="587" y="130" text-anchor="middle">Operacao</text>
+  <rect class="reg" x="512" y="140" width="150" height="20" rx="3"/><text class="peq" x="587" y="154" text-anchor="middle">Operacao</text>
+  <path class="lig" d="M512,102 L466,130" marker-end="url(#seta)"/>
+    <text class="peq" x="497" y="130" text-anchor="middle">desfaz</text>
+
+  <!-- fila -->
+  <rect class="caixa" x="482" y="182" width="212" height="94" rx="6"/>
+  <text class="tit" x="492" y="198">Fila de triagem (triagem.c)</text>
+  <rect class="reg" x="494" y="216" width="56" height="22" rx="3"/><text class="peq" x="522" y="231" text-anchor="middle">Registro</text>
+  <rect class="reg" x="564" y="216" width="56" height="22" rx="3"/><text class="peq" x="592" y="231" text-anchor="middle">Registro</text>
+  <rect class="reg" x="634" y="216" width="56" height="22" rx="3"/><text class="peq" x="662" y="231" text-anchor="middle">Registro</text>
+  <path class="lig" d="M550,227 L562,227" marker-end="url(#seta)"/>
+  <path class="lig" d="M620,227 L632,227" marker-end="url(#seta)"/>
+  <text class="peq" x="522" y="252" text-anchor="middle">frente</text>
+  <text class="peq" x="662" y="252" text-anchor="middle">fim (inserir)</text>
+  <path class="lig" d="M494,238 L466,200" marker-end="url(#seta)"/>
+  <text class="peq" x="560" y="268" text-anchor="middle">aprovar → entra no acervo</text>
+
+  <!-- experimento -->
+  <rect class="caixa" x="6" y="292" width="688" height="40" rx="6"/>
+  <text class="tit" x="16" y="308">experimento.c</text>
+  <text class="peq" x="16" y="323">lê o acervo.txt de novo → base[5000] → acervos temporários com os n primeiros → ordenacao.csv, busca.csv, equilibrio.csv</text>
+</svg>

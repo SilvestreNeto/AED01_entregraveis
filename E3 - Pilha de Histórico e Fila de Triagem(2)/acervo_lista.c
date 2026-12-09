@@ -1,0 +1,296 @@
+/* acervo_lista.c -- E3 - Pilha de Histórico e Fila de Triagem. */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "acervo.h"
+
+typedef struct no
+{
+    Registro reg;
+    struct no *prox;
+} No;
+
+struct acervo
+{
+    No *inicio;
+    No *fim;
+    int tamanho;
+};
+
+static long nos_vivos = 0;
+
+Acervo *acervo_cria(void)
+{
+    Acervo *a = malloc(sizeof(Acervo));
+    if (a == NULL)
+    {
+        return NULL;
+    }
+    a->inicio = NULL;
+    a->fim = NULL;
+    a->tamanho = 0;
+    return a;
+}
+
+void acervo_destroi(Acervo *a)
+{
+    if (a == NULL)
+    {
+        return;
+    }
+    No *atual = a->inicio;
+    while (atual != NULL)
+    {
+        No *proximo = atual->prox;
+        free(atual);
+        nos_vivos--;
+        atual = proximo;
+    }
+    free(a);
+}
+
+long acervo_nos_vivos(void)
+{
+    return nos_vivos;
+}
+
+int acervo_tamanho(const Acervo *a)
+{
+    if (a == NULL)
+    {
+        return ACERVO_ERRO_PONTEIRO;
+    }
+    return a->tamanho;
+}
+
+int acervo_insere(Acervo *a, Registro r)
+{
+    if (a == NULL)
+    {
+        return ACERVO_ERRO_PONTEIRO;
+    }
+    No *novo = malloc(sizeof(No));
+    if (novo == NULL)
+    {
+        return ACERVO_ERRO_MEMORIA;
+    }
+    novo->reg = r;
+    novo->prox = NULL;
+    if (a->fim == NULL)
+    {
+        a->inicio = novo;
+    }
+    else
+    {
+        a->fim->prox = novo;
+    }
+    a->fim = novo;
+    a->tamanho++;
+    nos_vivos++;
+    return ACERVO_OK;
+}
+
+Acervo *acervo_carrega(const char *caminho)
+{
+    if (caminho == NULL)
+    {
+        return NULL;
+    }
+    FILE *f = fopen(caminho, "r");
+    if (f == NULL)
+    {
+        return NULL;
+    }
+    Acervo *a = acervo_cria();
+    if (a == NULL)
+    {
+        fclose(f);
+        return NULL;
+    }
+
+    char linha[512];
+    while (fgets(linha, sizeof linha, f) != NULL)
+    {
+        linha[strcspn(linha, "\r\n")] = '\0';
+
+        char *campo_id = strtok(linha, ";");
+        char *campo_nome = strtok(NULL, ";");
+        char *campo_ano = strtok(NULL, ";");
+        char *campo_valor = strtok(NULL, ";");
+        char *campo_categoria = strtok(NULL, ";");
+        if (campo_categoria == NULL)
+        {
+            continue;
+        }
+
+        Registro r = {0};
+        if (sscanf(campo_id, "%d", &r.id) != 1)
+        {
+            continue;
+        }
+        if (sscanf(campo_ano, "%d", &r.ano) != 1)
+        {
+            continue;
+        }
+        if (sscanf(campo_valor, "%f", &r.valor) != 1)
+        {
+            continue;
+        }
+        strncpy(r.nome, campo_nome, sizeof(r.nome) - 1);
+        strncpy(r.categoria, campo_categoria, sizeof(r.categoria) - 1);
+
+        if (acervo_insere(a, r) != ACERVO_OK)
+        {
+            acervo_destroi(a);
+            fclose(f);
+            return NULL;
+        }
+    }
+
+    fclose(f);
+    return a;
+}
+
+int acervo_busca_nome(const Acervo *a, const char *nome)
+{
+    if (a == NULL || nome == NULL)
+    {
+        return -1;
+    }
+    int pos = 0;
+    No *p = a->inicio;
+    while (p != NULL)
+    {
+        if (strcmp(p->reg.nome, nome) == 0)
+        {
+            return pos;
+        }
+        pos++;
+        p = p->prox;
+    }
+    return -1;
+}
+
+const Registro *acervo_obter(const Acervo *a, int pos)
+{
+    if (a == NULL || pos < 0 || pos >= a->tamanho)
+    {
+        return NULL;
+    }
+    No *p = a->inicio;
+    for (int i = 0; i < pos; i++)
+    {
+        p = p->prox;
+    }
+    return &p->reg;
+}
+
+void acervo_imprime(const Acervo *a, int limite)
+{
+    if (a == NULL)
+    {
+        return;
+    }
+    int impressos = 0;
+    No *p = a->inicio;
+    while (p != NULL && (limite <= 0 || impressos < limite))
+    {
+        printf("%d | %s | %d | %.2f | %s\n",
+               p->reg.id, p->reg.nome, p->reg.ano, p->reg.valor, p->reg.categoria);
+        impressos++;
+        p = p->prox;
+    }
+}
+
+float acervo_media_valor(const Acervo *a)
+{
+    if (a == NULL || a->tamanho == 0)
+    {
+        return 0.0f;
+    }
+    double soma = 0.0;
+    No *p = a->inicio;
+    while (p != NULL)
+    {
+        soma += p->reg.valor;
+        p = p->prox;
+    }
+    return (float)(soma / a->tamanho);
+}
+
+int acervo_remove_id(Acervo *a, int id)
+{
+    if (a == NULL)
+    {
+        return ACERVO_ERRO_PONTEIRO;
+    }
+    No *anterior = NULL;
+    No *atual = a->inicio;
+    while (atual != NULL && atual->reg.id != id)
+    {
+        anterior = atual;
+        atual = atual->prox;
+    }
+    if (atual == NULL)
+    {
+        return ACERVO_NAO_ENCONTRADO;
+    }
+
+    if (anterior == NULL)
+    {
+        a->inicio = atual->prox;
+    }
+    else
+    {
+        anterior->prox = atual->prox;
+    }
+    if (atual == a->fim)
+    {
+        a->fim = anterior;
+    }
+
+    free(atual);
+    nos_vivos--;
+    a->tamanho--;
+    return ACERVO_OK;
+}
+
+static No *procura_no_id(const Acervo *a, int id)
+{
+    No *p = a->inicio;
+    while (p != NULL && p->reg.id != id)
+    {
+        p = p->prox;
+    }
+    return p;
+}
+
+const Registro *acervo_obter_id(const Acervo *a, int id)
+{
+    if (a == NULL)
+    {
+        return NULL;
+    }
+    No *p = procura_no_id(a, id);
+    if (p == NULL)
+    {
+        return NULL;
+    }
+    return &p->reg;
+}
+
+int acervo_altera(Acervo *a, Registro r)
+{
+    if (a == NULL)
+    {
+        return ACERVO_ERRO_PONTEIRO;
+    }
+    No *p = procura_no_id(a, r.id);
+    if (p == NULL)
+    {
+        return ACERVO_NAO_ENCONTRADO;
+    }
+    p->reg = r;
+    return ACERVO_OK;
+}
