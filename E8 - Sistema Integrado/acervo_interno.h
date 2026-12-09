@@ -1,6 +1,4 @@
-/* acervo_interno.h -- E8 - Sistema integrado.
- *
- * Estrutura interna da lista encadeada. So e incluido por acervo_lista.c,
+/* Estrutura interna da lista encadeada. So e incluido por acervo_lista.c,
  * por ordenacao.c, que precisa percorrer e religar os nos para ordenar o
  * acervo de verdade, e por busca.c, que percorre os nos na sequencial. O
  * resto do programa enxerga apenas o tipo opaco Acervo.

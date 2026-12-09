@@ -1,5 +1,3 @@
-/* acervo_lista.c -- E8 - Sistema integrado. */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

@@ -1,14 +1,3 @@
-/* menu.c -- E8 - Sistema integrado.
- *
- * Junta os modulos dos entregaveis num menu so:
- *   acervo (lista duplamente encadeada, E2), pilha de historico e fila de
- *   triagem (E3), ordenacao (E5 e E6), busca (E7) e experimento (E8).
- *
- * O sistema guarda se o acervo esta ordenado por nome (campo
- * ordenado_por_nome). A busca binaria so roda nesse estado. Toda operacao
- * que pode tirar o acervo de ordem atualiza o campo.
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,7 +21,6 @@ typedef struct
     int proximo_id;        /* id dado ao proximo registro inserido */
 } Sistema;
 
-/* ------------------------------------------------------- leitura */
 
 /* Le uma linha inteira. Devolve 0 so no fim da entrada (EOF). */
 static int le_texto(const char *prompt, char *dest, size_t tam)
@@ -190,7 +178,6 @@ static void atualiza_ordem(Sistema *s)
     s->ordenado_por_nome = acervo_esta_ordenado(s->acervo, CRIT_NOME);
 }
 
-/* ------------------------------------------------------- opcoes */
 
 static void acao_listar(const Sistema *s)
 {
@@ -518,7 +505,6 @@ static void acao_experimento(void)
     experimento_executa(ARQUIVO_ACERVO);
 }
 
-/* ------------------------------------------------------- menu */
 
 static void menu(Sistema *s)
 {

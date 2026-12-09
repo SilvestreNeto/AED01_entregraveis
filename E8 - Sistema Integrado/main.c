@@ -1,8 +1,5 @@
-/* main.c -- E8 - Sistema integrado.
- *
- *   ./acervo                 abre o menu
- *   ./acervo --experimento   roda so o experimento (opcao 10) e grava os CSV
- */
+/* ./acervo                 abre o menu
+ * ./acervo --experimento   roda so o experimento (opcao 10) e grava os CSV */
 
 #include <stdio.h>
 #include <string.h>

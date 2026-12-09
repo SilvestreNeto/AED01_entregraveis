@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""graficos.py -- E8 - Sistema integrado.
-
-Gera os graficos do relatorio a partir dos CSV gravados pela opcao
+"""Gera os graficos do relatorio a partir dos CSV gravados pela opcao
 "Executar experimento" (ou ./acervo --experimento). Nenhum numero e
 digitado a mao: tudo sai de ordenacao.csv, busca.csv e equilibrio.csv.
 

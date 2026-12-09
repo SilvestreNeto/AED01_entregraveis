@@ -1,6 +1,4 @@
-/* experimento.c -- E8 - Sistema integrado.
- *
- * Opcao "Executar experimento" do menu. Trabalha sobre uma copia nova do
+/* Opcao "Executar experimento" do menu. Trabalha sobre uma copia nova do
  * acervo.txt: o acervo do menu nao e tocado.
  *
  * Convencoes (as mesmas do E5 ao E7):
@@ -35,7 +33,7 @@ static Metricas ordena_quick(Acervo *a, Criterio c)
 
 typedef struct
 {
-    const char *nome; /* nome gravado no CSV */
+    const char *nome;
     FuncOrdena f;
 } Metodo;
 

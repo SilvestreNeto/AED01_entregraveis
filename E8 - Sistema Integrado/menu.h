@@ -1,4 +1,3 @@
-/* menu.h -- E8 - Sistema integrado. */
 #ifndef MENU_H
 #define MENU_H
 

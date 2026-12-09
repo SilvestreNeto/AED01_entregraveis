@@ -1,4 +1,3 @@
-/* ordenacao.h -- E8 - Sistema integrado. */
 #ifndef ORDENACAO_H
 #define ORDENACAO_H
 

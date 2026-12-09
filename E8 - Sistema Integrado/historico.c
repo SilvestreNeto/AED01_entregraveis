@@ -1,5 +1,3 @@
-/* historico.c -- E8 - Sistema integrado. */
-
 #include <stdlib.h>
 #include "historico.h"
 

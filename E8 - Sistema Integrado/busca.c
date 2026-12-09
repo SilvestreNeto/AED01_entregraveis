@@ -1,7 +1,4 @@
-/* busca.c -- E8 - Sistema integrado.
- *
- * Contamos 1 acesso para cada strcmp com o nome de um registro.
- */
+/* Contamos 1 acesso para cada strcmp com o nome de um registro. */
 
 #include <string.h>
 #include "busca.h"

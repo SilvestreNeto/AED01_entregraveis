@@ -1,6 +1,4 @@
-/* ordenacao.c -- E8 - Sistema integrado.
- *
- * Todos os metodos ordenam a propria lista encadeada do acervo.
+/* Todos os metodos ordenam a propria lista encadeada do acervo.
  *
  * Convencao de contagem (a mesma em todos os metodos):
  *   C(n): +1 a cada chamada de ordena_compara entre dois registros do acervo.

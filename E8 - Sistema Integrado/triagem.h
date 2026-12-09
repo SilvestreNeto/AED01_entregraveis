@@ -1,4 +1,3 @@
-/* triagem.h -- E8 - Sistema integrado. */
 #ifndef TRIAGEM_H
 #define TRIAGEM_H
 

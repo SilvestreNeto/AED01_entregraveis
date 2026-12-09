@@ -1,5 +1,3 @@
-/* triagem.c -- E8 - Sistema integrado. */
-
 #include <stdlib.h>
 #include "triagem.h"
 

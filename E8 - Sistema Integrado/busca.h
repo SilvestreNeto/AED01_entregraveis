@@ -1,4 +1,3 @@
-/* busca.h -- E8 - Sistema integrado. */
 #ifndef BUSCA_H
 #define BUSCA_H
 

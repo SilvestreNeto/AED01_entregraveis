@@ -1,4 +1,3 @@
-/* historico.h -- E8 - Sistema integrado. */
 #ifndef HISTORICO_H
 #define HISTORICO_H
 

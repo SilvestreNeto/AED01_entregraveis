@@ -1,4 +1,3 @@
-/* acervo.h -- E8 - Sistema integrado. */
 #ifndef ACERVO_H
 #define ACERVO_H
 

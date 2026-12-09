@@ -1,4 +1,3 @@
-/* experimento.h -- E8 - Sistema integrado. */
 #ifndef EXPERIMENTO_H
 #define EXPERIMENTO_H
 
