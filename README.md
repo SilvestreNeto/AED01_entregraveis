@@ -4,6 +4,7 @@ Projeto da disciplina: um acervo de 5.000 jogos eletrônicos guardado num TAD em
 
 | Pasta | Entregável |
 |---|---|
+| `E1` | E1 — escolha do dataset e preparação do `acervo.txt` |
 | `E2(1)` | E2 — TAD Acervo sobre lista encadeada |
 | `E3 - Pilha de Histórico e Fila de Triagem(2)` | E3 — pilha de histórico (desfazer) e fila de triagem |
 | `E5_Mergesort` | E5 — mergesort, com seleção, bolha e inserção, e a curva de crescimento |
