@@ -4,6 +4,7 @@
 
 - João Pedro Cândido Calassa (202303344)
 - Silvestre Ramos Carvalho Neto (202600934)
+- Luiz Henrique Couto Carneiro (202603055)
 
 ## (a) Implementação escolhida para a fila
 
@@ -53,15 +54,22 @@ O custo de `historico_desfaz` é o do caminho inteiro: retirar a operação do t
 
 ## (c) Divisão de tarefas
 
-**João Pedro Cândido Calassa:**
+**João Pedro Cândido Calassa:**   
 - Pilha de histórico (`historico.h` e `historico.c`).
-- Fila encadeada de triagem (`triagem.h` e `triagem.c`).
-- Funções `acervo_obter_id` e `acervo_altera`.
-
-**Silvestre Ramos Carvalho Neto:**
-- Menu e integração das estruturas ao acervo (`main.c`).
-- `Makefile` e `README.md`.
+- No `main.c`, as opções de inserir, remover, alterar e desfazer, que anotam as operações no histórico.
 - Execução dos testes e verificação de memória com o Valgrind.
+- `README.md`.
+
+**Silvestre Ramos Carvalho Neto:**   
+- Fila encadeada de triagem (`triagem.h` e `triagem.c`).
+- No `main.c`, as opções de enfileirar candidato e processar a fila.
+- Justificativa da escolha da fila e tabela de complexidade.
+
+**Luiz Henrique Couto Carneiro:**   
+- Funções `acervo_obter_id` e `acervo_altera` em `acervo_lista.c`.
+- Estrutura do menu (`main.c`): as opções de listar e consultar por id, o tratamento de entradas inválidas e a liberação da memória ao sair.
+- Revisão do código da pilha e da fila antes da entrega.
+- `Makefile`.
 
 ## (d) Uso de ferramentas de IA generativa
 

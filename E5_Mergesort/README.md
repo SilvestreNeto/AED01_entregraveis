@@ -4,6 +4,7 @@
 
 - João Pedro Cândido Calassa (202303344)
 - Silvestre Ramos Carvalho Neto (202600934)
+- Luiz Henrique Couto Carneiro (202603055)
 
 ## Como compilar e rodar
 
@@ -151,18 +152,25 @@ O que mudou:
 ## 5. Divisão de tarefas
 
 **João Pedro Cândido Calassa:**
-- Métodos simples em `ordenacao.c`: seleção, bolha e inserção.
-- Função de comparação única (`ordena_compara`) e o tipo `Criterio`.
 - Mergesort com vetor auxiliar (`merge_rec` e `acervo_ordena_merge`).
 - Lista duplamente encadeada no acervo (ponteiro `ant`) e `acervo_interno.h`.
+- Instrumentação de C(n) e M(n) e a convenção de contagem.
 - Desafio opcional: mergesort na lista encadeada (`acervo_ordena_merge_lista`).
+- Resposta da pergunta (a).
+- `README.md`.
 
 **Silvestre Ramos Carvalho Neto:**
-- Instrumentação de C(n) e M(n) e a convenção de contagem.
-- Módulo da bateria (`bateria.c`): embaralhamento, recortes, cenários de entrada e geração das tabelas.
-- Opções 9 e 10 do menu em `main.c`, `Makefile` e `README.md`.
+- Métodos simples em `ordenacao.c`: seleção, bolha e inserção.
+- Função de comparação única (`ordena_compara`) e o tipo `Criterio`.
+- Módulo da bateria (`bateria.c`): embaralhamento, recortes e cenários de entrada, com a função `acervo_exporta`.
+- Conta de memória e resposta da pergunta (b).
+
+**Luiz Henrique Couto Carneiro:**
+- Opções 9 e 10 do menu em `main.c` e o modo `--bateria`.
+- Impressão das tabelas da bateria e conferência da ordem ao final de cada ordenação (`acervo_esta_ordenado`).
+- `Makefile`.
 - Execução dos testes e verificação de memória.
-- Análise dos números e as respostas das perguntas (a), (b) e (c) e da conta de memória.
+- Resposta da pergunta (c).
 
 ## 6. Uso de ferramentas de IA generativa
 

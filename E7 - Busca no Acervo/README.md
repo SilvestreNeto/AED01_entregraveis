@@ -62,9 +62,9 @@ nos vivos: 0
 
 ## Divisão de tarefas
 
-- **João Pedro:** as duas buscas, a contagem de acessos e a resposta 1.
+- **João Pedro:** as duas buscas, a contagem de acessos, o README e a resposta 1.
 - **Silvestre:** a ordenação por nome, o índice, o k* e a resposta 2.
-- **Luiz Henrique:** o experimento (`main.c`), o `menu.c`, o `Makefile`, os testes, o README e a resposta 3.
+- **Luiz Henrique:** o experimento (`main.c`), o `menu.c`, o `Makefile`, os testes e a resposta 3.
 
 ## Uso de IA
 

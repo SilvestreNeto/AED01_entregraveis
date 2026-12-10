@@ -4,6 +4,7 @@
 
 - João Pedro Cândido Calassa (202303344)
 - Silvestre Ramos Carvalho Neto (202600934)
+- Luiz Henrique Couto Carneiro (202603055)
 
 ## (a) Complexidade das operações
 
@@ -45,11 +46,16 @@ Essas alterações foram feitas para adequar os dados aos limites da estrutura u
 
 - **João Pedro Cândido Calassa:**
   - No arquivo `acervo_lista.c`: implementação da estrutura do nó e da `struct acervo`, além das funções `acervo_cria`, `acervo_destroi`, `acervo_nos_vivos`, `acervo_tamanho`, `acervo_insere` e `acervo_carrega`.
-  - Configuração do ambiente de desenvolvimento e execução dos testes.
+  - Configuração do ambiente de desenvolvimento e redação do README.
 
 - **Silvestre Ramos Carvalho Neto:**
-  - No arquivo `acervo_lista.c`: implementação das funções `acervo_busca_nome`, `acervo_obter`, `acervo_imprime`, `acervo_media_valor` e `acervo_remove_id`.
-  - Desenvolvimento do `main.c`, do `Makefile` e do README.
+  - No arquivo `acervo_lista.c`: implementação das funções `acervo_busca_nome`, `acervo_obter` e `acervo_remove_id`.
+  - Constante `ACERVO_NAO_ENCONTRADO` no `acervo.h`, a tabela de complexidade das operações e o `Makefile`.
+
+- **Luiz Henrique Couto Carneiro:**
+  - No arquivo `acervo_lista.c`: implementação das funções `acervo_imprime` e `acervo_media_valor`, e revisão do tratamento de ponteiros nulos e de acervo vazio nas demais funções.
+  - Desenvolvimento do `main.c`, que demonstra as operações do TAD, execução dos testes e conferência da memória com `acervo_nos_vivos`.
+  - Revisão do `acervo.txt` (nomes maiores que 79 bytes, registros repetidos e o caractere invisível).
 
 ## (c) Uso de ferramentas de inteligência artificial generativa
 

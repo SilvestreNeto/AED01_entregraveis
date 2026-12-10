@@ -1,6 +1,7 @@
  Grupo: 
  João Pedro Candido Calassa        matrícula:202303344
  Silvestre Ramos Carvalho Neto     matrícula:202600934
+ Luiz Henrique Couto Carneiro      matrícula:202603055
 
 (a) Fonte dos dados
  Dataset: Video Game Sales (vgsales.csv)
@@ -41,9 +42,11 @@ Fizemos essa scolha para garantir que tenha representantes de todas as 12 catego
 
 
 (e) Divisão de tarefas: 
-João Pedro ...; Escolha, download e exploração inicial do dataset, verificação do "acervo.txt" (formato, contagem) e redação do README.
+João Pedro ...; Escolha, download e exploração inicial do dataset e redação do README.
 
 Silvestre Neto: Escrita do script "preparar.py" (limpeza e amostragem)
+
+Luiz Henrique: Verificação do "acervo.txt" gerado: formato dos cinco campos, contagem dos 5.000 registros e conferência do resultado com os critérios de seleção e de limpeza (presença das 12 categorias e ausência de ordenação prévia).
 
 
 
