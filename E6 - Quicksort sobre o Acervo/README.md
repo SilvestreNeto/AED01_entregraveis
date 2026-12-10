@@ -123,9 +123,9 @@ Cuidado: no menu, o acervo é carregado em ordem de id. Por isso, usar a opção
 
 | Integrante | O que fez |
 |---|---|
-| João Pedro Cândido Calassa | Partição com cursores na lista (`particao`, `avanca`, `recua`), recursão (`quick_rec`) e contagem de C(n), M(n) e profundidade. Resposta (a). |
+| João Pedro Cândido Calassa | Partição com cursores na lista (`particao`, `avanca`, `recua`), recursão (`quick_rec`) e contagem de C(n), M(n) e profundidade. Resposta (a) e montagem do README. |
 | Silvestre Ramos Carvalho Neto | Mediana de três, diagnóstico da ordem (`acervo_diagnostica`), opção 12 e teste da pilha. Resposta (b) e seção de recursão. |
-| Luiz Henrique Couto Carneiro | Opção 11 (tabela, conferências e estabilidade), Makefile e .zip. Resposta (c) e montagem do README. |
+| Luiz Henrique Couto Carneiro | Opção 11 (tabela, conferências e estabilidade), Makefile e .zip. Resposta (c). |
 
 Todos revisaram o código uns dos outros.
 
